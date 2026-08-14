@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32">
+    <defs>
+        <path id="tile" d="M4 4h16v16H4z"/>
+    </defs>
+    <use xlink:href="#tile" x="0" y="0"/>
+</svg>

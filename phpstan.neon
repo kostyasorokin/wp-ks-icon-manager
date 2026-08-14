@@ -1,0 +1,17 @@
+includes:
+    - tools/vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 8
+
+    phpVersion:
+        min: 80500
+        max: 80599
+
+    paths:
+        - ks-icon-manager.php
+        - src
+
+    # The four constants the plugin defines for itself at load time.
+    bootstrapFiles:
+        - tools/phpstan-bootstrap.php

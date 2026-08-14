@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Standards, analysis, tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ runner.os }}-${{ hashFiles('tools/composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Validate composer.json
+        run: |
+          composer validate --strict --no-check-all
+          composer validate --strict --no-check-all --working-dir=tools
+
+      - name: Install the development tooling
+        run: composer install --working-dir=tools --no-interaction --no-progress
+
+      - name: Coding standards
+        run: tools/vendor/bin/phpcs
+
+      - name: Static analysis
+        run: tools/vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+
+      - name: Tests
+        run: tools/vendor/bin/phpunit
+
+      # vendor/ is committed so the repository runs the moment it is cloned. A
+      # class added without re-dumping would therefore ship an autoloader that
+      # cannot find it, and nothing else here would notice.
+      - name: The committed autoloader is current
+        run: |
+          composer dump-autoload --optimize --no-dev --no-interaction
+          git diff --exit-code -- vendor/
+
+      # The .mo files are what WordPress actually reads. An edited .po that was
+      # never compiled is a translation that silently does not appear.
+      - name: The compiled catalogues match their sources
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gettext
+
+          # Without nullglob a directory with no .po yet hands the loop the
+          # pattern itself, and msgfmt fails on a file called "languages/*.po".
+          shopt -s nullglob
+
+          for po in languages/*.po; do
+            msgfmt --check --strict "$po" -o "${po%.po}.mo"
+          done
+          git diff --exit-code -- languages/

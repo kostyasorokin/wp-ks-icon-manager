@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<ruleset name="KS Icon Manager">
+
+    <description>Coding standards for ks-icon-manager.</description>
+
+    <file>.</file>
+
+    <exclude-pattern>/vendor/*</exclude-pattern>
+    <exclude-pattern>/tools/*</exclude-pattern>
+    <exclude-pattern>/languages/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <config name="minimum_wp_version" value="6.7"/>
+
+    <rule ref="WordPress-Core"/>
+    <rule ref="WordPress.Security"/>
+
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <!-- The test bootstrap defines WordPress's own constants on purpose. -->
+        <exclude-pattern>/tests/bootstrap\.php</exclude-pattern>
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="ksIconManager"/>
+                <element value="KS_ICON_MANAGER"/>
+                <element value="KonstantinSorokin\IconManager"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="ks-icon-manager"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!--
+        Everything below is a deliberate departure from WordPress-Core, not an
+        oversight. Each one is a decision the plugin has made on purpose.
+    -->
+
+    <!-- Four spaces, never tabs. -->
+    <rule ref="Generic.WhiteSpace.DisallowSpaceIndent">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Generic.WhiteSpace.DisallowTabIndent"/>
+
+    <!-- Short array syntax. The plugin requires PHP 8.5; array() is history. -->
+    <rule ref="Universal.Arrays.DisallowShortArraySyntax">
+        <severity>0</severity>
+    </rule>
+
+    <!-- camelCase throughout, for names and for hooks, matching the namespace. -->
+    <rule ref="WordPress.NamingConventions.ValidVariableName">
+        <severity>0</severity>
+    </rule>
+    <rule ref="WordPress.NamingConventions.ValidFunctionName">
+        <severity>0</severity>
+    </rule>
+    <rule ref="WordPress.NamingConventions.ValidHookName">
+        <severity>0</severity>
+    </rule>
+
+    <!-- Files are named for the class they hold, as PSR-4 requires. -->
+    <rule ref="WordPress.Files.FileName">
+        <severity>0</severity>
+    </rule>
+
+    <!--
+        Comments say why, not what. A docblock on every method repeating its
+        signature is noise, and the ones that carry a reason are written by hand.
+    -->
+    <rule ref="Squiz.Commenting.FunctionComment.Missing">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.FunctionComment.MissingParamTag">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.ClassComment.Missing">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.VariableComment.Missing">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Squiz.Commenting.VariableComment.MissingVar">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Generic.Commenting.DocComment.MissingShort">
+        <severity>0</severity>
+    </rule>
+
+    <!--
+        PHP 8.4 property hooks. The sniff reads the hook body as a second
+        property declaration and objects to $this having no visibility.
+    -->
+    <rule ref="PSR2.Classes.PropertyDeclaration.Multiple">
+        <severity>0</severity>
+    </rule>
+    <rule ref="PSR2.Classes.PropertyDeclaration.ScopeMissing">
+        <severity>0</severity>
+    </rule>
+    <rule ref="PSR2.Classes.PropertyDeclaration.SpacingAfterType">
+        <severity>0</severity>
+    </rule>
+
+    <!-- `?:` is clearer than repeating the expression. -->
+    <rule ref="Universal.Operators.DisallowShortTernary">
+        <severity>0</severity>
+    </rule>
+
+</ruleset>

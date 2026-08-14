@@ -1,0 +1,790 @@
+# Copyright (C) 2026 Konstantin Sorokin
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: KS Icon Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ks-icon-manager\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-14T10:19:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ks-icon-manager\n"
+
+#. Plugin Name of the plugin
+#: ks-icon-manager.php
+#: ks-icon-manager.php:48
+#: src/Admin/Notices.php:65
+msgid "KS Icon Manager"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: ks-icon-manager.php
+msgid "https://github.com/kostyasorokin/wp-ks-icon-manager"
+msgstr ""
+
+#. Description of the plugin
+#: ks-icon-manager.php
+msgid "One icon source for a whole site. Downloads Heroicons and Bootstrap Icons into uploads, accepts sanitised SVG of your own, and renders any of them inline through a static API, a block and a picker other code can reuse."
+msgstr ""
+
+#. Author of the plugin
+#: ks-icon-manager.php
+msgid "Konstantin Sorokin"
+msgstr ""
+
+#. Author URI of the plugin
+#: ks-icon-manager.php
+msgid "https://konstantinsorokin.com"
+msgstr ""
+
+#: ks-icon-manager.php:65
+msgid "could not load its classes. Run \"composer install\" in the plugin directory, or reinstall the plugin."
+msgstr ""
+
+#: src/Admin/ManagerPage.php:42
+#: src/Admin/ManagerPage.php:43
+msgid "Icons"
+msgstr ""
+
+#: src/Admin/ManagerPage.php:231
+msgid "This screen is built in the browser and needs JavaScript. Icons already on the site keep rendering without it."
+msgstr ""
+
+#. translators: %s: an absolute directory path.
+#: src/Admin/Notices.php:69
+#, php-format
+msgid "cannot write to %s. Icons can be neither downloaded nor uploaded until that directory exists and is writable."
+msgstr ""
+
+#: src/Admin/Notices.php:79
+msgid "KS Icon Manager has no icon library yet, so every icon it is asked for renders as nothing."
+msgstr ""
+
+#: src/Admin/Notices.php:81
+msgid "Install icons"
+msgstr ""
+
+#. translators: %s: the rejected file name.
+#: src/Admin/UploadHandler.php:53
+#, php-format
+msgid "%s has no name an icon can be built from: lower-case letters, digits and hyphens only."
+msgstr ""
+
+#. translators: 1: the rejected file name, 2: a maximum size, such as 256 KB.
+#: src/Admin/UploadHandler.php:67
+#, php-format
+msgid "%1$s is larger than %2$s, which is the most an icon may weigh."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:81
+msgid "That file is not SVG this plugin can read."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:88
+msgid "WordPress could not reach the filesystem, so nothing was written."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:98
+#, php-format
+msgid "%s is already in this set. Tick \"Replace\" to overwrite it."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:108
+#, php-format
+msgid "%s could not be written to disk."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:129
+msgid "That set does not take uploads."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:135
+msgid "No file arrived. Drop a single .svg and try again."
+msgstr ""
+
+#. translators: %s: a file size, such as 256 KB.
+#: src/Admin/UploadHandler.php:145
+#, php-format
+msgid "An icon has to be at most %s."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:154
+msgid "Only .svg files can be added to an icon set."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:161
+msgid "The uploaded file could not be read."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:178
+#, php-format
+msgid "%s was written, but the search index could not be rebuilt. The icon renders; the manager and the pickers will not find it."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:194
+#, php-format
+msgid "%s was added."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:209
+msgid "Only icons of your own can be renamed."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:219
+msgid "A name has to be lower-case letters, digits and hyphens."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:225
+#: src/Admin/UploadHandler.php:305
+msgid "WordPress could not reach the filesystem."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:245
+#: src/Admin/UploadHandler.php:311
+msgid "That icon is not on disk any more."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:254
+#, php-format
+msgid "%s could not be renamed — a file of that name may already exist."
+msgstr ""
+
+#. translators: %s: the new icon name.
+#: src/Admin/UploadHandler.php:267
+#, php-format
+msgid "The file was renamed to %s, but the search index could not be rebuilt, so the manager and the pickers still offer the old name."
+msgstr ""
+
+#. translators: 1: the old icon name, 2: the new one.
+#: src/Admin/UploadHandler.php:282
+#, php-format
+msgid "%1$s is now %2$s."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:299
+msgid "Only icons of your own can be deleted."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:315
+msgid "That icon could not be deleted."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:323
+#, php-format
+msgid "%s was deleted, but the search index could not be rebuilt, so the manager and the pickers still offer it."
+msgstr ""
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:337
+#, php-format
+msgid "%s was deleted."
+msgstr ""
+
+#: src/Admin/UploadHandler.php:348
+msgid "You are not allowed to manage icons."
+msgstr ""
+
+#: src/IconType.php:27
+#: blocks/icon/editor.js:228
+#: blocks/icon/editor.js:275
+msgid "Icon"
+msgstr ""
+
+#: src/IconType.php:28
+msgid "Logo"
+msgstr ""
+
+#: src/Picker/Picker.php:70
+msgctxt "label of the icon field"
+msgid "Icon"
+msgstr ""
+
+#: src/Picker/Picker.php:100
+#: src/Picker/Picker.php:205
+#: blocks/icon/editor.js:199
+msgid "No icon chosen"
+msgstr ""
+
+#. translators: %s: the stored icon id.
+#: src/Picker/Picker.php:104
+#, php-format
+msgid "%s — not found"
+msgstr ""
+
+#: src/Picker/Picker.php:120
+msgid "Choose"
+msgstr ""
+
+#: src/Picker/Picker.php:127
+#: blocks/icon/editor.js:210
+msgid "Clear"
+msgstr ""
+
+#: src/Picker/Picker.php:196
+msgid "Choose an icon"
+msgstr ""
+
+#: src/Picker/Picker.php:197
+#: assets/admin.js:440
+msgid "Search icons"
+msgstr ""
+
+#: src/Picker/Picker.php:198
+#: assets/admin.js:450
+#: blocks/icon/editor.js:147
+msgid "All sets"
+msgstr ""
+
+#: src/Picker/Picker.php:199
+msgid "Close"
+msgstr ""
+
+#: src/Picker/Picker.php:200
+msgid "Loading…"
+msgstr ""
+
+#: src/Picker/Picker.php:201
+#: assets/admin.js:502
+msgid "Load more"
+msgstr ""
+
+#: src/Picker/Picker.php:202
+#: blocks/icon/editor.js:158
+msgid "Nothing matched."
+msgstr ""
+
+#: src/Picker/Picker.php:203
+msgid "No icon sets are available here."
+msgstr ""
+
+#: src/Picker/Picker.php:204
+msgid "The icon library could not be read."
+msgstr ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:58
+#, php-format
+msgid "%s is not a downloadable icon set."
+msgstr ""
+
+#: src/Provisioner/Provisioner.php:68
+msgid "The uploads directory cannot be written to, so there is nowhere to unpack the icons."
+msgstr ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:79
+#, php-format
+msgid "%s was not installed: another icon set is being installed right now. Wait for that to finish, then try again."
+msgstr ""
+
+#. translators: 1: icon set name, 2: error reported by WordPress.
+#: src/Provisioner/Provisioner.php:114
+#, php-format
+msgid "%1$s could not be downloaded: %2$s"
+msgstr ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:189
+#, php-format
+msgid "The %s archive unpacked to nothing at all."
+msgstr ""
+
+#. translators: 1: number of files unpacked, 2: icon set name.
+#: src/Provisioner/Provisioner.php:205
+#, php-format
+msgid "%1$d files of %2$s were unpacked, but the search index could not be written. The icons render; the manager and the pickers will not find them."
+msgstr ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:222
+#, php-format
+msgid "The %s archive held no icons where this version expects them. The set was not installed."
+msgstr ""
+
+#. translators: 1: icon set name, 2: version number, 3: number of icons unpacked.
+#: src/Provisioner/Provisioner.php:236
+#, php-format
+msgid "%1$s %2$s installed: %3$d icon."
+msgid_plural "%1$s %2$s installed: %3$d icons."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:310
+#, php-format
+msgid "%s is not a downloaded set; nothing was removed."
+msgstr ""
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:323
+#, php-format
+msgid "%s was not removed: another icon set is being installed or removed right now. Wait for that to finish, then try again."
+msgstr ""
+
+#. translators: 1: icon set name, 2: number of icons removed.
+#: src/Provisioner/Provisioner.php:347
+#, php-format
+msgid "%1$s removed: %2$d icon deleted."
+msgid_plural "%1$s removed: %2$d icons deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Provisioner/Provisioner.php:357
+msgid "You are not allowed to install icon sets."
+msgstr ""
+
+#: src/Provisioner/Provisioner.php:362
+msgid "You are not allowed to remove icon sets."
+msgstr ""
+
+#. translators: %d: the server's PHP max_execution_time, in seconds.
+#: src/Provisioner/Provisioner.php:564
+#, php-format
+msgid "This server stops a request after %d seconds, which may be too short for the download."
+msgstr ""
+
+#: src/Provisioner/TarGz.php:45
+msgid "The downloaded archive could not be opened."
+msgstr ""
+
+#: src/Provisioner/TarGz.php:80
+msgid "The archive is damaged: an entry header could not be read."
+msgstr ""
+
+#. translators: %s: entry name from the archive.
+#: src/Provisioner/TarGz.php:138
+#, php-format
+msgid "%s was refused: unsafe file name."
+msgstr ""
+
+#. translators: %s: path of the file being written, relative to the icon set directory.
+#: src/Provisioner/TarGz.php:163
+#, php-format
+msgid "%s could not be written."
+msgstr ""
+
+#: src/Provisioner/Verifier.php:31
+msgid "The downloaded file could not be read."
+msgstr ""
+
+#: src/Provisioner/Verifier.php:37
+msgid "The size of the downloaded file could not be determined."
+msgstr ""
+
+#. translators: 1: size of the downloaded file in bytes, 2: expected size in bytes.
+#: src/Provisioner/Verifier.php:45
+#, php-format
+msgid "The download is %1$d bytes where the pinned release is %2$d. Nothing was unpacked."
+msgstr ""
+
+#: src/Provisioner/Verifier.php:56
+msgid "The downloaded file could not be hashed."
+msgstr ""
+
+#. translators: 1: SHA-256 of the downloaded file, 2: expected SHA-256.
+#: src/Provisioner/Verifier.php:64
+#, php-format
+msgid "The download hashes to %1$s where the pinned release is %2$s. Nothing was unpacked."
+msgstr ""
+
+#: src/Registry/SetDefinition.php:164
+msgid "Font Awesome by Fonticons, Inc. — the CC BY 4.0 licence covers the drawings only, and each mark remains the trademark of its owner, whose own terms govern its use."
+msgstr ""
+
+#: src/Registry/SetDefinition.php:173
+msgid "Custom icons"
+msgstr ""
+
+#: src/Registry/SetDefinition.php:186
+msgid "Logos"
+msgstr ""
+
+#: src/Registry/SetDefinition.php:192
+msgid "Trademarks belong to their owners."
+msgstr ""
+
+#: src/Rest/IconsController.php:53
+msgid "Text to match against icon names."
+msgstr ""
+
+#: src/Rest/IconsController.php:59
+msgid "One set slug, or empty for every enabled set."
+msgstr ""
+
+#: src/Rest/IconsController.php:67
+msgid "Page of results to return."
+msgstr ""
+
+#: src/Rest/IconsController.php:73
+msgid "Results per page."
+msgstr ""
+
+#: src/Rest/IconsController.php:98
+msgid "The icon to render: set:name, or set:name:variant."
+msgstr ""
+
+#: src/Rest/IconsController.php:105
+msgid "Width and height of the rendered SVG, in px."
+msgstr ""
+
+#: src/Rest/IconsController.php:112
+msgid "Classes to add to the rendered SVG."
+msgstr ""
+
+#: src/Sanitizer/SvgSanitizer.php:36
+msgid "The file is empty."
+msgstr ""
+
+#: src/Sanitizer/SvgSanitizer.php:55
+msgid "The file is not well-formed SVG."
+msgstr ""
+
+#: src/Sanitizer/SvgSanitizer.php:66
+msgid "The file does not start with an <svg> element."
+msgstr ""
+
+#: src/Sanitizer/SvgSanitizer.php:80
+msgid "The sanitised icon could not be written out."
+msgstr ""
+
+#: src/Sanitizer/SvgSanitizer.php:263
+msgid "The file declares a DOCTYPE or an entity. An icon needs neither, and both are how XML attacks arrive."
+msgstr ""
+
+#. translators: %s: SVG element name, e.g. script.
+#: src/Sanitizer/SvgSanitizer.php:270
+#, php-format
+msgid "<%s> element"
+msgstr ""
+
+#. translators: 1: attribute name, e.g. onload. 2: SVG element name, e.g. svg.
+#: src/Sanitizer/SvgSanitizer.php:278
+#, php-format
+msgid "%1$s attribute on <%2$s>"
+msgstr ""
+
+#: assets/admin.js:98
+msgid "The request failed. Reload the page and try again."
+msgstr ""
+
+#: assets/admin.js:147
+#: assets/admin.js:364
+msgid "The icons could not be loaded."
+msgstr ""
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:224
+#, js-format
+msgid "Copy %s"
+msgstr ""
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:240
+#, js-format
+msgid "Copy the id %s"
+msgstr ""
+
+#: assets/admin.js:245
+msgctxt "copy button, next to an icon"
+msgid "id"
+msgstr ""
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:252
+#, js-format
+msgid "Copy a PHP call for %s"
+msgstr ""
+
+#: assets/admin.js:257
+msgctxt "copy button, next to an icon"
+msgid "PHP"
+msgstr ""
+
+#. translators: %d: how many icons are on screen.
+#: assets/admin.js:296
+#, js-format
+msgid "All %d icon shown."
+msgid_plural "All %d icons shown."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: icons on screen, 2: icons found in total.
+#: assets/admin.js:352
+#, js-format
+msgid "%1$d of %2$d icon loaded."
+msgid_plural "%1$d of %2$d icons loaded."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: an icon id.
+#: assets/admin.js:419
+#, js-format
+msgid "Copied: %s"
+msgstr ""
+
+#. translators: %s: an icon id.
+#: assets/admin.js:425
+#, js-format
+msgid "The clipboard refused %s. The id is on screen — select it and copy it by hand."
+msgstr ""
+
+#: assets/admin.js:441
+msgid "arrow, shield, calendar…"
+msgstr ""
+
+#: assets/admin.js:447
+#: assets/admin.js:989
+#: blocks/icon/editor.js:191
+msgid "Set"
+msgstr ""
+
+#: assets/admin.js:472
+msgid "Nothing matches. A set has to be installed and switched on before its icons show up here."
+msgstr ""
+
+#: assets/admin.js:479
+msgid "Loading icons…"
+msgstr ""
+
+#. translators: 1: icons on screen, 2: icons found in total.
+#: assets/admin.js:487
+#, js-format
+msgid "Showing %1$d of %2$d."
+msgstr ""
+
+#: assets/admin.js:610
+msgid "Saved."
+msgstr ""
+
+#: assets/admin.js:612
+msgid "The setting could not be saved."
+msgstr ""
+
+#. translators: %s: an icon set's name.
+#: assets/admin.js:623
+#, js-format
+msgid "Downloading %s. This takes a while and must not be interrupted."
+msgstr ""
+
+#: assets/admin.js:639
+msgid "The library was installed."
+msgstr ""
+
+#. translators: 1: an icon set's name, 2: number of files that will be deleted.
+#: assets/admin.js:651
+#, js-format
+msgid "Delete %1$s? %2$d file is removed from this site's uploads, and anything already drawn from the set renders nothing until it is installed again."
+msgid_plural "Delete %1$s? %2$d files are removed from this site's uploads, and anything already drawn from the set renders nothing until it is installed again."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: an icon set's name.
+#: assets/admin.js:669
+#, js-format
+msgid "Removing %s. Its files are being deleted."
+msgstr ""
+
+#: assets/admin.js:687
+msgid "The library was removed."
+msgstr ""
+
+#. translators: 1: version number, 2: number of files.
+#: assets/admin.js:723
+#, js-format
+msgid "Version %1$s, %2$d file."
+msgid_plural "Version %1$s, %2$d files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin.js:727
+msgid "Not installed."
+msgstr ""
+
+#. translators: %s: a formatted date and time.
+#: assets/admin.js:731
+#, js-format
+msgid "Last updated %s."
+msgstr ""
+
+#. translators: %s: the version the plugin pins.
+#: assets/admin.js:738
+#, js-format
+msgid "This plugin pins %s."
+msgstr ""
+
+#: assets/admin.js:766
+msgid "Update"
+msgstr ""
+
+#: assets/admin.js:766
+msgid "Install"
+msgstr ""
+
+#: assets/admin.js:780
+#: assets/admin.js:1096
+msgid "Delete"
+msgstr ""
+
+#. translators: %d: how many icons a set holds.
+#: assets/admin.js:799
+#, js-format
+msgid "%d icon"
+msgid_plural "%d icons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin.js:815
+msgid "Switching a set off hides it from search and from every picker. Icons already placed from it keep rendering, so no live page goes blank — but nobody can choose a new one until the set is switched back on."
+msgstr ""
+
+#: assets/admin.js:821
+msgid "Downloadable libraries"
+msgstr ""
+
+#: assets/admin.js:823
+msgid "Libraries are downloaded from the npm registry (registry.npmjs.org) at the version this plugin pins, one at a time. Each archive is checked against a recorded byte count and SHA-256 before anything is written. The licence and attribution beside each library stay on this screen because its licence asks for them."
+msgstr ""
+
+#: assets/admin.js:834
+msgid "This site's own sets"
+msgstr ""
+
+#: assets/admin.js:835
+msgid "These hold drawings uploaded here, so nothing on this screen deletes them: icons come off one at a time under My icons."
+msgstr ""
+
+#: assets/admin.js:952
+msgid "A new name — lower-case letters, digits and hyphens."
+msgstr ""
+
+#. translators: %s: an icon id.
+#: assets/admin.js:968
+#, js-format
+msgid "Delete %s? Pages already using it will render nothing."
+msgstr ""
+
+#: assets/admin.js:997
+msgid "Replace an icon of the same name"
+msgstr ""
+
+#: assets/admin.js:1004
+msgid "This set is switched off, so its icons are hidden from search and from the pickers. They still render where they are already used."
+msgstr ""
+
+#. translators: %s: a file size, such as 256 KB.
+#: assets/admin.js:1025
+#, js-format
+msgid "Drop .svg files here, up to %s each. Every file is rebuilt from a whitelist before it is stored, and you are shown what came out."
+msgstr ""
+
+#: assets/admin.js:1040
+msgid "Choose files"
+msgstr ""
+
+#. translators: %s: a comma-separated list of removed elements and attributes.
+#: assets/admin.js:1068
+#, js-format
+msgid "stored. Removed: %s."
+msgstr ""
+
+#: assets/admin.js:1071
+msgid "stored, with nothing removed."
+msgstr ""
+
+#: assets/admin.js:1093
+msgid "Rename"
+msgstr ""
+
+#: assets/admin.js:1107
+msgid "Show more"
+msgstr ""
+
+#: assets/admin.js:1110
+msgid "This set has no icons of yours yet."
+msgstr ""
+
+#: assets/admin.js:1123
+msgid "Browse"
+msgstr ""
+
+#: assets/admin.js:1124
+msgid "Libraries"
+msgstr ""
+
+#: assets/admin.js:1125
+msgid "My icons"
+msgstr ""
+
+#. translators: %s: an absolute directory path.
+#: assets/admin.js:1138
+#, js-format
+msgid "%s is not writable. Nothing can be downloaded or uploaded until that changes."
+msgstr ""
+
+#: blocks/icon/editor.js:184
+msgid "Search"
+msgstr ""
+
+#: blocks/icon/editor.js:238
+msgid "Appearance"
+msgstr ""
+
+#: blocks/icon/editor.js:240
+msgid "Size"
+msgstr ""
+
+#: blocks/icon/editor.js:241
+msgid "In pixels. Zero lets the icon take the size of the text around it."
+msgstr ""
+
+#: blocks/icon/editor.js:253
+msgid "Label"
+msgstr ""
+
+#: blocks/icon/editor.js:254
+msgid "Read out by screen readers. Leave it empty for an icon that only decorates."
+msgstr ""
+
+#: blocks/icon/editor.js:276
+msgid "Choose an icon in the block settings."
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block description"
+msgid "One icon from the site's library, drawn inline when the page is served — so it follows the text colour and changes with the file on disk."
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "icon"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "svg"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr ""
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "logo"
+msgstr ""

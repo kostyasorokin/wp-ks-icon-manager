@@ -1,0 +1,41 @@
+{
+  "name": "ks-icon-manager",
+  "textdomain": "ks-icon-manager",
+  "description": "One icon source for a WordPress site: Heroicons and Bootstrap Icons downloaded on demand, sanitised SVG uploads of your own, inline rendering, a block and a reusable picker.",
+  "version": "1.0.0",
+  "keywords": [
+    "wordpress",
+    "icons",
+    "svg",
+    "heroicons",
+    "bootstrap-icons"
+  ],
+  "author": {
+    "name": "Konstantin Sorokin",
+    "email": "mailbox@konstantinsorokin.com",
+    "url": "https://konstantinsorokin.com/"
+  },
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "i18n": "npm run i18n:pot && npm run i18n:merge && npm run i18n:mo && npm run i18n:json",
+    "i18n:pot": "wp i18n make-pot ./ ./languages/ks-icon-manager.pot --domain=ks-icon-manager --exclude=vendor,tools,node_modules",
+    "i18n:merge": "npm run i18n:merge:uk && npm run i18n:merge:ru",
+    "i18n:merge:uk": "msgmerge --update --backup=none --no-fuzzy-matching ./languages/ks-icon-manager-uk.po ./languages/ks-icon-manager.pot",
+    "i18n:merge:ru": "msgmerge --update --backup=none --no-fuzzy-matching ./languages/ks-icon-manager-ru_RU.po ./languages/ks-icon-manager.pot",
+    "i18n:mo": "npm run i18n:mo:uk && npm run i18n:mo:ru",
+    "i18n:mo:uk": "msgfmt --check --strict --statistics -o ./languages/ks-icon-manager-uk.mo ./languages/ks-icon-manager-uk.po",
+    "i18n:mo:ru": "msgfmt --check --strict --statistics -o ./languages/ks-icon-manager-ru_RU.mo ./languages/ks-icon-manager-ru_RU.po",
+    "i18n:json": "npm run i18n:json:build && npm run i18n:json:rehash",
+    "i18n:json:build": "wp i18n make-json ./languages --no-purge",
+    "i18n:json:rehash": "node tools/i18n-json-rehash.mjs"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kostyasorokin/wp-ks-icon-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kostyasorokin/wp-ks-icon-manager/issues"
+  },
+  "homepage": "https://github.com/kostyasorokin/wp-ks-icon-manager#readme"
+}

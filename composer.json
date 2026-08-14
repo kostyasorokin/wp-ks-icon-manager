@@ -1,0 +1,52 @@
+{
+    "name": "konstantinsorokin/ks-icon-manager",
+    "description": "One icon source for a WordPress site: Heroicons and Bootstrap Icons downloaded on demand, sanitised SVG uploads of your own, inline rendering, a block and a reusable picker.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/kostyasorokin/wp-ks-icon-manager",
+    "authors": [
+        {
+            "name": "Konstantin Sorokin",
+            "email": "mailbox@konstantinsorokin.com",
+            "homepage": "https://konstantinsorokin.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/kostyasorokin/wp-ks-icon-manager/issues"
+    },
+    "require": {
+        "php": ">=8.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "KonstantinSorokin\\IconManager\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "platform": {
+            "php": "8.5.0"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": "@dump",
+        "post-update-cmd": "@dump",
+        "dump": "composer dump-autoload --optimize --no-dev",
+        "analyse": "tools/vendor/bin/phpstan analyse",
+        "lint": "tools/vendor/bin/phpcs",
+        "lint:fix": "tools/vendor/bin/phpcbf",
+        "test": "tools/vendor/bin/phpunit",
+        "tools": "composer install --working-dir=tools",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "dump": "Rebuild the optimised classmap after adding or moving a class.",
+        "tools": "Install the development tooling into tools/vendor, kept out of the shipped autoloader.",
+        "check": "Everything CI runs: coding standards, static analysis, tests."
+    }
+}

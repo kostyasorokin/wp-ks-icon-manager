@@ -1,0 +1,43 @@
+/**
+ * The icon field and the modal it opens: wp-admin's own colours and control styling,
+ * because the field is printed inside somebody else's metabox.
+ */
+.ks-icon-picker { margin: 0 0 12px; }
+.ks-icon-picker__label { display: block; margin-bottom: 4px; font-weight: 600; }
+.ks-icon-picker__preview { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px; border: 1px solid #dcdcde; border-radius: 2px; background: #fff; color: #1d2327; }
+
+/* The size the endpoint renders previews at: the front stylesheet sizes .ks-icon in em,
+   and a rule beats the width attribute. */
+.ks-icon-picker__art .ks-icon,
+.ks-icon-modal__art .ks-icon { width: 32px; height: 32px; }
+.ks-icon-picker__id { font-size: 11px; color: #646970; word-break: break-all; }
+.ks-icon-picker__empty { font-size: 12px; color: #646970; }
+
+/* An id whose file has gone: still stored, still posts back. */
+.ks-icon-picker__missing { font-size: 12px; color: #b32d2e; }
+.ks-icon-picker__actions { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+
+/* Over the media modal's 160000. */
+.ks-icon-modal { position: fixed; inset: 0; z-index: 160010; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, 0.7); }
+
+/* The browser's own [hidden] rule loses to the display above, so say it here. */
+.ks-icon-modal[hidden] { display: none; }
+body.ks-icon-modal-open { overflow: hidden; }
+.ks-icon-modal__dialog { display: flex; flex-direction: column; width: 760px; max-width: 100%; max-height: 80vh; border-radius: 4px; background: #fff; box-shadow: 0 3px 30px rgba(0, 0, 0, 0.3); }
+.ks-icon-modal__head { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid #dcdcde; }
+.ks-icon-modal__search { flex: 1 1 auto; min-width: 0; }
+.ks-icon-modal__close { flex: 0 0 auto; width: 32px; height: 32px; border: 0; background: none; color: #646970; font-size: 20px; line-height: 1; cursor: pointer; }
+.ks-icon-modal__close:hover,
+.ks-icon-modal__close:focus { color: #135e96; }
+.ks-icon-modal__grid { display: grid; flex: 1 1 auto; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 12px; overflow-y: auto; }
+.ks-icon-modal__tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid transparent; border-radius: 2px; background: none; color: #1d2327; cursor: pointer; }
+.ks-icon-modal__tile:hover,
+.ks-icon-modal__tile:focus { border-color: #2271b1; background: #f6f7f7; }
+.ks-icon-modal__name { color: #646970; font-size: 11px; line-height: 1.3; text-align: center; word-break: break-word; }
+.ks-icon-modal__status { margin: 0; padding: 0 12px 12px; color: #646970; }
+.ks-icon-modal__more { align-self: center; margin: 0 12px 12px; }
+
+/* wp-admin's `.button` sets display:inline-block, which outranks [hidden] — so
+   `more.hidden = true` kept drawing a button focusable() had already dropped. Deliberately
+   over-qualified: at equal specificity the winner is whichever stylesheet loads last. */
+.ks-icon-modal .ks-icon-modal__more[hidden] { display: none; }

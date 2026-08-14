@@ -1,0 +1,20 @@
+{
+    "name": "konstantinsorokin/ks-icon-manager-tools",
+    "description": "Development tooling for ks-icon-manager, deliberately installed apart from the plugin.",
+    "license": "GPL-3.0-or-later",
+    "type": "project",
+    "require": {
+        "php": ">=8.5",
+        "phpunit/phpunit": "^11.0",
+        "phpstan/phpstan": "^2.0",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "squizlabs/php_codesniffer": "^3.10",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

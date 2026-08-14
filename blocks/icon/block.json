@@ -1,0 +1,41 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "ks-icon-manager/icon",
+    "version": "1.0.0",
+    "title": "Icon",
+    "category": "media",
+    "icon": "star-filled",
+    "description": "One icon from the site's library, drawn inline when the page is served — so it follows the text colour and changes with the file on disk.",
+    "keywords": [ "icon", "svg", "symbol", "logo" ],
+    "textdomain": "ks-icon-manager",
+    "attributes": {
+        "icon": {
+            "type": "string",
+            "default": ""
+        },
+        "size": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 512
+        },
+        "label": {
+            "type": "string",
+            "default": ""
+        },
+        "align": {
+            "type": "string",
+            "enum": [ "left", "center", "right", "" ]
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": [ "left", "center", "right" ],
+        "spacing": {
+            "margin": true
+        }
+    },
+    "editorScript": "file:./editor.js",
+    "style": "ks-icon-manager"
+}

@@ -1,0 +1,986 @@
+# Russian translation for the KS Icon Manager plugin.
+# Copyright (C) 2026 Konstantin Sorokin
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: KS Icon Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ks-icon-manager\n"
+"POT-Creation-Date: 2026-08-14T10:19:03+00:00\n"
+"PO-Revision-Date: 2026-08-13 20:00+0000\n"
+"Last-Translator: Konstantin Sorokin <mailbox@konstantinsorokin.com>\n"
+"Language-Team: Russian <ru@li.org>\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit-compatible, hand-translated\n"
+"X-Domain: ks-icon-manager\n"
+
+#. Plugin Name of the plugin
+#: ks-icon-manager.php ks-icon-manager.php:48 src/Admin/Notices.php:65
+msgid "KS Icon Manager"
+msgstr "KS Icon Manager"
+
+#. Plugin URI of the plugin
+#: ks-icon-manager.php
+msgid "https://github.com/kostyasorokin/wp-ks-icon-manager"
+msgstr "https://github.com/kostyasorokin/wp-ks-icon-manager"
+
+#. Description of the plugin
+#: ks-icon-manager.php
+msgid ""
+"One icon source for a whole site. Downloads Heroicons and Bootstrap Icons "
+"into uploads, accepts sanitised SVG of your own, and renders any of them "
+"inline through a static API, a block and a picker other code can reuse."
+msgstr ""
+"Один источник значков для всего сайта. Скачивает Heroicons и Bootstrap Icons "
+"в каталог uploads, принимает ваши собственные SVG после очистки и рисует "
+"любой из них инлайном — через статический API, блок и средство выбора, "
+"которое может переиспользовать другой код."
+
+#. Author of the plugin
+#: ks-icon-manager.php
+msgid "Konstantin Sorokin"
+msgstr "Константин Сорокин"
+
+#. Author URI of the plugin
+#: ks-icon-manager.php
+msgid "https://konstantinsorokin.com"
+msgstr "https://konstantinsorokin.com"
+
+#: ks-icon-manager.php:65
+msgid ""
+"could not load its classes. Run \"composer install\" in the plugin "
+"directory, or reinstall the plugin."
+msgstr ""
+"не смог загрузить свои классы. Выполните «composer install» в каталоге "
+"плагина или переустановите плагин."
+
+#: src/Admin/ManagerPage.php:42 src/Admin/ManagerPage.php:43
+msgid "Icons"
+msgstr "Значки"
+
+#: src/Admin/ManagerPage.php:231
+msgid ""
+"This screen is built in the browser and needs JavaScript. Icons already on "
+"the site keep rendering without it."
+msgstr ""
+"Этот экран строится в браузере и требует JavaScript. Значки, которые уже "
+"есть на сайте, отрисовываются и без него."
+
+#. translators: %s: an absolute directory path.
+#: src/Admin/Notices.php:69
+#, php-format
+msgid ""
+"cannot write to %s. Icons can be neither downloaded nor uploaded until that "
+"directory exists and is writable."
+msgstr ""
+"не может писать в %s. Значки не удастся ни скачать, ни загрузить, пока этот "
+"каталог не появится и не станет доступным для записи."
+
+#: src/Admin/Notices.php:79
+msgid ""
+"KS Icon Manager has no icon library yet, so every icon it is asked for "
+"renders as nothing."
+msgstr ""
+"У KS Icon Manager пока нет ни одной библиотеки значков, поэтому любой "
+"запрошенный значок не отрисовывается вовсе."
+
+#: src/Admin/Notices.php:81
+msgid "Install icons"
+msgstr "Установить значки"
+
+#. translators: %s: the rejected file name.
+#: src/Admin/UploadHandler.php:53
+#, php-format
+msgid ""
+"%s has no name an icon can be built from: lower-case letters, digits and "
+"hyphens only."
+msgstr ""
+"Из имени %s нельзя составить имя значка: допустимы только строчные латинские "
+"буквы, цифры и дефисы."
+
+#. translators: 1: the rejected file name, 2: a maximum size, such as 256 KB.
+#: src/Admin/UploadHandler.php:67
+#, php-format
+msgid "%1$s is larger than %2$s, which is the most an icon may weigh."
+msgstr "%1$s больше %2$s — это наибольший размер, который может иметь значок."
+
+#: src/Admin/UploadHandler.php:81
+msgid "That file is not SVG this plugin can read."
+msgstr "Этот файл не является SVG, который плагин умеет прочитать."
+
+#: src/Admin/UploadHandler.php:88
+msgid "WordPress could not reach the filesystem, so nothing was written."
+msgstr ""
+"WordPress не получил доступ к файловой системе, поэтому ничего не записано."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:98
+#, php-format
+msgid "%s is already in this set. Tick \"Replace\" to overwrite it."
+msgstr ""
+"%s уже есть в этом наборе. Отметьте «Заменить», чтобы перезаписать его."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:108
+#, php-format
+msgid "%s could not be written to disk."
+msgstr "%s не удалось записать на диск."
+
+#: src/Admin/UploadHandler.php:129
+msgid "That set does not take uploads."
+msgstr "В этот набор нельзя загружать файлы."
+
+#: src/Admin/UploadHandler.php:135
+msgid "No file arrived. Drop a single .svg and try again."
+msgstr "Файл не пришёл. Перетащите один файл .svg и попробуйте снова."
+
+#. translators: %s: a file size, such as 256 KB.
+#: src/Admin/UploadHandler.php:145
+#, php-format
+msgid "An icon has to be at most %s."
+msgstr "Значок должен весить не более %s."
+
+#: src/Admin/UploadHandler.php:154
+msgid "Only .svg files can be added to an icon set."
+msgstr "В набор значков можно добавлять только файлы .svg."
+
+#: src/Admin/UploadHandler.php:161
+msgid "The uploaded file could not be read."
+msgstr "Загруженный файл не удалось прочитать."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:178
+#, php-format
+msgid ""
+"%s was written, but the search index could not be rebuilt. The icon renders; "
+"the manager and the pickers will not find it."
+msgstr ""
+"Значок %s записан, но поисковый индекс не удалось перестроить. Значок "
+"отрисовывается, однако менеджер и средства выбора его не найдут."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:194
+#, php-format
+msgid "%s was added."
+msgstr "Значок %s добавлен."
+
+#: src/Admin/UploadHandler.php:209
+msgid "Only icons of your own can be renamed."
+msgstr "Переименовать можно только собственные значки."
+
+#: src/Admin/UploadHandler.php:219
+msgid "A name has to be lower-case letters, digits and hyphens."
+msgstr "Имя должно состоять из строчных латинских букв, цифр и дефисов."
+
+#: src/Admin/UploadHandler.php:225 src/Admin/UploadHandler.php:305
+msgid "WordPress could not reach the filesystem."
+msgstr "WordPress не получил доступ к файловой системе."
+
+#: src/Admin/UploadHandler.php:245 src/Admin/UploadHandler.php:311
+msgid "That icon is not on disk any more."
+msgstr "Этого значка больше нет на диске."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:254
+#, php-format
+msgid "%s could not be renamed — a file of that name may already exist."
+msgstr ""
+"Значок %s не удалось переименовать — возможно, файл с таким именем уже "
+"существует."
+
+#. translators: %s: the new icon name.
+#: src/Admin/UploadHandler.php:267
+#, php-format
+msgid ""
+"The file was renamed to %s, but the search index could not be rebuilt, so "
+"the manager and the pickers still offer the old name."
+msgstr ""
+"Файл переименован в %s, но поисковый индекс не удалось перестроить, поэтому "
+"менеджер и средства выбора по-прежнему предлагают старое имя."
+
+#. translators: 1: the old icon name, 2: the new one.
+#: src/Admin/UploadHandler.php:282
+#, php-format
+msgid "%1$s is now %2$s."
+msgstr "%1$s теперь называется %2$s."
+
+#: src/Admin/UploadHandler.php:299
+msgid "Only icons of your own can be deleted."
+msgstr "Удалить можно только собственные значки."
+
+#: src/Admin/UploadHandler.php:315
+msgid "That icon could not be deleted."
+msgstr "Этот значок не удалось удалить."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:323
+#, php-format
+msgid ""
+"%s was deleted, but the search index could not be rebuilt, so the manager "
+"and the pickers still offer it."
+msgstr ""
+"Значок %s удалён, но поисковый индекс не удалось перестроить, поэтому "
+"менеджер и средства выбора по-прежнему его предлагают."
+
+#. translators: %s: an icon name.
+#: src/Admin/UploadHandler.php:337
+#, php-format
+msgid "%s was deleted."
+msgstr "Значок %s удалён."
+
+#: src/Admin/UploadHandler.php:348
+msgid "You are not allowed to manage icons."
+msgstr "У вас нет прав на управление значками."
+
+#: src/IconType.php:27 blocks/icon/editor.js:228 blocks/icon/editor.js:275
+msgid "Icon"
+msgstr "Значок"
+
+#: src/IconType.php:28
+msgid "Logo"
+msgstr "Логотип"
+
+#: src/Picker/Picker.php:70
+msgctxt "label of the icon field"
+msgid "Icon"
+msgstr "Значок"
+
+#: src/Picker/Picker.php:100 src/Picker/Picker.php:205
+#: blocks/icon/editor.js:199
+msgid "No icon chosen"
+msgstr "Значок не выбран"
+
+#. translators: %s: the stored icon id.
+#: src/Picker/Picker.php:104
+#, php-format
+msgid "%s — not found"
+msgstr "%s — не найден"
+
+#: src/Picker/Picker.php:120
+msgid "Choose"
+msgstr "Выбрать"
+
+#: src/Picker/Picker.php:127 blocks/icon/editor.js:210
+msgid "Clear"
+msgstr "Очистить"
+
+#: src/Picker/Picker.php:196
+msgid "Choose an icon"
+msgstr "Выберите значок"
+
+#: src/Picker/Picker.php:197 assets/admin.js:440
+msgid "Search icons"
+msgstr "Поиск значков"
+
+#: src/Picker/Picker.php:198 assets/admin.js:450 blocks/icon/editor.js:147
+msgid "All sets"
+msgstr "Все наборы"
+
+#: src/Picker/Picker.php:199
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/Picker/Picker.php:200
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: src/Picker/Picker.php:201 assets/admin.js:502
+msgid "Load more"
+msgstr "Показать ещё"
+
+#: src/Picker/Picker.php:202 blocks/icon/editor.js:158
+msgid "Nothing matched."
+msgstr "Ничего не найдено."
+
+#: src/Picker/Picker.php:203
+msgid "No icon sets are available here."
+msgstr "Здесь нет доступных наборов значков."
+
+#: src/Picker/Picker.php:204
+msgid "The icon library could not be read."
+msgstr "Не удалось прочитать библиотеку значков."
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:58
+#, php-format
+msgid "%s is not a downloadable icon set."
+msgstr "%s не является набором значков, который можно скачать."
+
+#: src/Provisioner/Provisioner.php:68
+msgid ""
+"The uploads directory cannot be written to, so there is nowhere to unpack "
+"the icons."
+msgstr ""
+"Каталог uploads недоступен для записи, поэтому значки некуда распаковать."
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:79
+#, php-format
+msgid ""
+"%s was not installed: another icon set is being installed right now. Wait "
+"for that to finish, then try again."
+msgstr ""
+"%s не установлен: прямо сейчас устанавливается другой набор значков. "
+"Дождитесь завершения и попробуйте снова."
+
+#. translators: 1: icon set name, 2: error reported by WordPress.
+#: src/Provisioner/Provisioner.php:114
+#, php-format
+msgid "%1$s could not be downloaded: %2$s"
+msgstr "%1$s не удалось скачать: %2$s"
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:189
+#, php-format
+msgid "The %s archive unpacked to nothing at all."
+msgstr "Из архива %s не распаковано ни одного файла."
+
+#. translators: 1: number of files unpacked, 2: icon set name.
+#: src/Provisioner/Provisioner.php:205
+#, php-format
+msgid ""
+"%1$d files of %2$s were unpacked, but the search index could not be written. "
+"The icons render; the manager and the pickers will not find them."
+msgstr ""
+"Распаковано %1$d файлов набора %2$s, но поисковый индекс не удалось "
+"записать. Значки отрисовываются, однако менеджер и средства выбора их не "
+"найдут."
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:222
+#, php-format
+msgid ""
+"The %s archive held no icons where this version expects them. The set was "
+"not installed."
+msgstr "В архиве %s нет значков там, где их ожидает эта версия. Набор не установлен."
+
+#. translators: 1: icon set name, 2: version number, 3: number of icons unpacked.
+#: src/Provisioner/Provisioner.php:236
+#, php-format
+msgid "%1$s %2$s installed: %3$d icon."
+msgid_plural "%1$s %2$s installed: %3$d icons."
+msgstr[0] "Установлено %1$s %2$s: %3$d значок."
+msgstr[1] "Установлено %1$s %2$s: %3$d значка."
+msgstr[2] "Установлено %1$s %2$s: %3$d значков."
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:310
+#, php-format
+msgid "%s is not a downloaded set; nothing was removed."
+msgstr "%s не является скачанным набором; ничего не удалено."
+
+#. translators: %s: icon set name.
+#: src/Provisioner/Provisioner.php:323
+#, php-format
+msgid ""
+"%s was not removed: another icon set is being installed or removed right "
+"now. Wait for that to finish, then try again."
+msgstr "%s не удалён: сейчас устанавливается или удаляется другой набор значков. Дождитесь завершения и попробуйте снова."
+
+#. translators: 1: icon set name, 2: number of icons removed.
+#: src/Provisioner/Provisioner.php:347
+#, php-format
+msgid "%1$s removed: %2$d icon deleted."
+msgid_plural "%1$s removed: %2$d icons deleted."
+msgstr[0] "Удалён набор %1$s: %2$d значок."
+msgstr[1] "Удалён набор %1$s: %2$d значка."
+msgstr[2] "Удалён набор %1$s: %2$d значков."
+
+#: src/Provisioner/Provisioner.php:357
+msgid "You are not allowed to install icon sets."
+msgstr "У вас нет прав на установку наборов значков."
+
+#: src/Provisioner/Provisioner.php:362
+msgid "You are not allowed to remove icon sets."
+msgstr "У вас нет прав на удаление наборов значков."
+
+#. translators: %d: the server's PHP max_execution_time, in seconds.
+#: src/Provisioner/Provisioner.php:564
+#, php-format
+msgid ""
+"This server stops a request after %d seconds, which may be too short for the "
+"download."
+msgstr ""
+"Этот сервер останавливает запрос через %d секунд — для скачивания этого "
+"может не хватить."
+
+#: src/Provisioner/TarGz.php:45
+msgid "The downloaded archive could not be opened."
+msgstr "Скачанный архив не удалось открыть."
+
+#: src/Provisioner/TarGz.php:80
+msgid "The archive is damaged: an entry header could not be read."
+msgstr "Архив повреждён: не удалось прочитать заголовок записи."
+
+#. translators: %s: entry name from the archive.
+#: src/Provisioner/TarGz.php:138
+#, php-format
+msgid "%s was refused: unsafe file name."
+msgstr "%s отклонено: небезопасное имя файла."
+
+#. translators: %s: path of the file being written, relative to the icon set directory.
+#: src/Provisioner/TarGz.php:163
+#, php-format
+msgid "%s could not be written."
+msgstr "%s не удалось записать."
+
+#: src/Provisioner/Verifier.php:31
+msgid "The downloaded file could not be read."
+msgstr "Скачанный файл не удалось прочитать."
+
+#: src/Provisioner/Verifier.php:37
+msgid "The size of the downloaded file could not be determined."
+msgstr "Не удалось определить размер скачанного файла."
+
+#. translators: 1: size of the downloaded file in bytes, 2: expected size in bytes.
+#: src/Provisioner/Verifier.php:45
+#, php-format
+msgid ""
+"The download is %1$d bytes where the pinned release is %2$d. Nothing was "
+"unpacked."
+msgstr ""
+"Скачанный файл имеет %1$d байт, тогда как закреплённый выпуск — %2$d. Ничего "
+"не распаковано."
+
+#: src/Provisioner/Verifier.php:56
+msgid "The downloaded file could not be hashed."
+msgstr "Не удалось вычислить хеш скачанного файла."
+
+#. translators: 1: SHA-256 of the downloaded file, 2: expected SHA-256.
+#: src/Provisioner/Verifier.php:64
+#, php-format
+msgid ""
+"The download hashes to %1$s where the pinned release is %2$s. Nothing was "
+"unpacked."
+msgstr ""
+"Хеш скачанного файла — %1$s, тогда как у закреплённого выпуска — %2$s. "
+"Ничего не распаковано."
+
+#: src/Registry/SetDefinition.php:164
+msgid ""
+"Font Awesome by Fonticons, Inc. — the CC BY 4.0 licence covers the drawings "
+"only, and each mark remains the trademark of its owner, whose own terms "
+"govern its use."
+msgstr "Font Awesome от Fonticons, Inc. — лицензия CC BY 4.0 распространяется только на рисунки; каждый знак остаётся товарным знаком своего владельца, использование которого регулируют его собственные условия."
+
+#: src/Registry/SetDefinition.php:173
+msgid "Custom icons"
+msgstr "Собственные значки"
+
+#: src/Registry/SetDefinition.php:186
+msgid "Logos"
+msgstr "Логотипы"
+
+#: src/Registry/SetDefinition.php:192
+msgid "Trademarks belong to their owners."
+msgstr "Товарные знаки принадлежат их владельцам."
+
+#: src/Rest/IconsController.php:53
+msgid "Text to match against icon names."
+msgstr "Текст для поиска по именам значков."
+
+#: src/Rest/IconsController.php:59
+msgid "One set slug, or empty for every enabled set."
+msgstr "Слаг одного набора или пустое значение — для всех включённых наборов."
+
+#: src/Rest/IconsController.php:67
+msgid "Page of results to return."
+msgstr "Страница результатов, которую нужно вернуть."
+
+#: src/Rest/IconsController.php:73
+msgid "Results per page."
+msgstr "Результатов на страницу."
+
+#: src/Rest/IconsController.php:98
+msgid "The icon to render: set:name, or set:name:variant."
+msgstr "Значок для вывода: set:name или set:name:variant."
+
+#: src/Rest/IconsController.php:105
+msgid "Width and height of the rendered SVG, in px."
+msgstr "Ширина и высота SVG, в пикселях."
+
+#: src/Rest/IconsController.php:112
+msgid "Classes to add to the rendered SVG."
+msgstr "Классы, добавляемые к SVG."
+
+#: src/Sanitizer/SvgSanitizer.php:36
+msgid "The file is empty."
+msgstr "Файл пуст."
+
+#: src/Sanitizer/SvgSanitizer.php:55
+msgid "The file is not well-formed SVG."
+msgstr "Файл не является корректно сформированным SVG."
+
+#: src/Sanitizer/SvgSanitizer.php:66
+msgid "The file does not start with an <svg> element."
+msgstr "Файл не начинается с элемента <svg>."
+
+#: src/Sanitizer/SvgSanitizer.php:80
+msgid "The sanitised icon could not be written out."
+msgstr "Очищенный значок не удалось записать."
+
+#: src/Sanitizer/SvgSanitizer.php:263
+msgid ""
+"The file declares a DOCTYPE or an entity. An icon needs neither, and both "
+"are how XML attacks arrive."
+msgstr ""
+"Файл объявляет DOCTYPE или сущность. Значку не нужно ни то, ни другое, а "
+"именно через них приходят XML-атаки."
+
+#. translators: %s: SVG element name, e.g. script.
+#: src/Sanitizer/SvgSanitizer.php:270
+#, php-format
+msgid "<%s> element"
+msgstr "элемент <%s>"
+
+#. translators: 1: attribute name, e.g. onload. 2: SVG element name, e.g. svg.
+#: src/Sanitizer/SvgSanitizer.php:278
+#, php-format
+msgid "%1$s attribute on <%2$s>"
+msgstr "атрибут %1$s у <%2$s>"
+
+#: assets/admin.js:98
+msgid "The request failed. Reload the page and try again."
+msgstr "Запрос не удался. Перезагрузите страницу и попробуйте снова."
+
+#: assets/admin.js:147 assets/admin.js:364
+msgid "The icons could not be loaded."
+msgstr "Не удалось загрузить значки."
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:224
+msgid "Copy %s"
+msgstr "Скопировать %s"
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:240
+msgid "Copy the id %s"
+msgstr "Скопировать идентификатор %s"
+
+#: assets/admin.js:245
+msgctxt "copy button, next to an icon"
+msgid "id"
+msgstr "id"
+
+#. translators: %s: an icon id, such as heroicons:academic-cap:outline.
+#: assets/admin.js:252
+msgid "Copy a PHP call for %s"
+msgstr "Скопировать вызов PHP для %s"
+
+#: assets/admin.js:257
+msgctxt "copy button, next to an icon"
+msgid "PHP"
+msgstr "PHP"
+
+#. translators: %d: how many icons are on screen.
+#: assets/admin.js:296
+msgid "All %d icon shown."
+msgid_plural "All %d icons shown."
+msgstr[0] "Показан %d значок."
+msgstr[1] "Показаны все %d значка."
+msgstr[2] "Показаны все %d значков."
+
+#. translators: 1: icons on screen, 2: icons found in total.
+#: assets/admin.js:352
+msgid "%1$d of %2$d icon loaded."
+msgid_plural "%1$d of %2$d icons loaded."
+msgstr[0] "Загружено %1$d из %2$d значков."
+msgstr[1] "Загружено %1$d из %2$d значков."
+msgstr[2] "Загружено %1$d из %2$d значков."
+
+#. translators: %s: an icon id.
+#: assets/admin.js:419
+msgid "Copied: %s"
+msgstr "Скопировано: %s"
+
+#. translators: %s: an icon id.
+#: assets/admin.js:425
+msgid ""
+"The clipboard refused %s. The id is on screen — select it and copy it by "
+"hand."
+msgstr ""
+"Буфер обмена отклонил %s. Идентификатор есть на экране — выделите и "
+"скопируйте его вручную."
+
+#: assets/admin.js:441
+msgid "arrow, shield, calendar…"
+msgstr "arrow, shield, calendar…"
+
+#: assets/admin.js:447 assets/admin.js:989 blocks/icon/editor.js:191
+msgid "Set"
+msgstr "Набор"
+
+#: assets/admin.js:472
+msgid ""
+"Nothing matches. A set has to be installed and switched on before its icons "
+"show up here."
+msgstr ""
+"Ничего не найдено. Чтобы значки набора появились здесь, его нужно установить "
+"и включить."
+
+#: assets/admin.js:479
+msgid "Loading icons…"
+msgstr "Загрузка значков…"
+
+#. translators: 1: icons on screen, 2: icons found in total.
+#: assets/admin.js:487
+msgid "Showing %1$d of %2$d."
+msgstr "Показано %1$d из %2$d."
+
+#: assets/admin.js:610
+msgid "Saved."
+msgstr "Сохранено."
+
+#: assets/admin.js:612
+msgid "The setting could not be saved."
+msgstr "Не удалось сохранить настройку."
+
+#. translators: %s: an icon set's name.
+#: assets/admin.js:623
+msgid "Downloading %s. This takes a while and must not be interrupted."
+msgstr "Идёт скачивание %s. Это не быстро, и прерывать его нельзя."
+
+#: assets/admin.js:639
+msgid "The library was installed."
+msgstr "Библиотека установлена."
+
+#. translators: 1: an icon set's name, 2: number of files that will be deleted.
+#: assets/admin.js:651
+msgid ""
+"Delete %1$s? %2$d file is removed from this site's uploads, and anything "
+"already drawn from the set renders nothing until it is installed again."
+msgid_plural ""
+"Delete %1$s? %2$d files are removed from this site's uploads, and anything "
+"already drawn from the set renders nothing until it is installed again."
+msgstr[0] ""
+"Удалить %1$s? Из каталога uploads этого сайта будет удалён %2$d файл, и всё, "
+"что уже нарисовано из набора, перестанет отрисовываться, пока набор не "
+"установят снова."
+msgstr[1] ""
+"Удалить %1$s? Из каталога uploads этого сайта будут удалены %2$d файла, и "
+"всё, что уже нарисовано из набора, перестанет отрисовываться, пока набор не "
+"установят снова."
+msgstr[2] ""
+"Удалить %1$s? Из каталога uploads этого сайта будет удалено %2$d файлов, и "
+"всё, что уже нарисовано из набора, перестанет отрисовываться, пока набор не "
+"установят снова."
+
+#. translators: %s: an icon set's name.
+#: assets/admin.js:669
+msgid "Removing %s. Its files are being deleted."
+msgstr "Идёт удаление %s. Файлы набора стираются с диска."
+
+#: assets/admin.js:687
+msgid "The library was removed."
+msgstr "Библиотека удалена."
+
+#. translators: 1: version number, 2: number of files.
+#: assets/admin.js:723
+msgid "Version %1$s, %2$d file."
+msgid_plural "Version %1$s, %2$d files."
+msgstr[0] "Версия %1$s, %2$d файл."
+msgstr[1] "Версия %1$s, %2$d файла."
+msgstr[2] "Версия %1$s, %2$d файлов."
+
+#: assets/admin.js:727
+msgid "Not installed."
+msgstr "Не установлено."
+
+#. translators: %s: a formatted date and time.
+#: assets/admin.js:731
+msgid "Last updated %s."
+msgstr "Последнее обновление %s."
+
+#. translators: %s: the version the plugin pins.
+#: assets/admin.js:738
+msgid "This plugin pins %s."
+msgstr "Плагин закрепляет версию %s."
+
+#: assets/admin.js:766
+msgid "Update"
+msgstr "Обновить"
+
+#: assets/admin.js:766
+msgid "Install"
+msgstr "Установить"
+
+#: assets/admin.js:780 assets/admin.js:1096
+msgid "Delete"
+msgstr "Удалить"
+
+#. translators: %d: how many icons a set holds.
+#: assets/admin.js:799
+msgid "%d icon"
+msgid_plural "%d icons"
+msgstr[0] "%d значок"
+msgstr[1] "%d значка"
+msgstr[2] "%d значков"
+
+#: assets/admin.js:815
+msgid ""
+"Switching a set off hides it from search and from every picker. Icons "
+"already placed from it keep rendering, so no live page goes blank — but "
+"nobody can choose a new one until the set is switched back on."
+msgstr ""
+"Выключение набора скрывает его от поиска и от каждого средства выбора. "
+"Значки, уже поставленные из него, отрисовываются и дальше, так что ни одна "
+"живая страница не опустеет, — но выбрать новый никто не сможет, пока набор "
+"не включат снова."
+
+#: assets/admin.js:821
+msgid "Downloadable libraries"
+msgstr "Библиотеки для скачивания"
+
+#: assets/admin.js:823
+msgid ""
+"Libraries are downloaded from the npm registry (registry.npmjs.org) at the "
+"version this plugin pins, one at a time. Each archive is checked against a "
+"recorded byte count and SHA-256 before anything is written. The licence and "
+"attribution beside each library stay on this screen because its licence asks "
+"for them."
+msgstr ""
+"Библиотеки скачиваются из реестра npm (registry.npmjs.org) в версии, которую "
+"закрепляет этот плагин, по одной за раз. Каждый архив сверяется с записанным "
+"числом байтов и SHA-256, прежде чем что-либо будет записано. Лицензия и "
+"указание авторства рядом с каждой библиотекой остаются на этом экране, "
+"потому что этого требует её лицензия."
+
+#: assets/admin.js:834
+msgid "This site's own sets"
+msgstr "Собственные наборы сайта"
+
+#: assets/admin.js:835
+msgid ""
+"These hold drawings uploaded here, so nothing on this screen deletes them: "
+"icons come off one at a time under My icons."
+msgstr ""
+"В них лежат рисунки, загруженные сюда, поэтому ничто на этом экране их не "
+"удаляет: значки убирают по одному в разделе «Мои значки»."
+
+#: assets/admin.js:952
+msgid "A new name — lower-case letters, digits and hyphens."
+msgstr "Новое имя — строчные латинские буквы, цифры и дефисы."
+
+#. translators: %s: an icon id.
+#: assets/admin.js:968
+msgid "Delete %s? Pages already using it will render nothing."
+msgstr "Удалить %s? Страницы, где он уже используется, не покажут ничего."
+
+#: assets/admin.js:997
+msgid "Replace an icon of the same name"
+msgstr "Заменить значок с таким же именем"
+
+#: assets/admin.js:1004
+msgid ""
+"This set is switched off, so its icons are hidden from search and from the "
+"pickers. They still render where they are already used."
+msgstr ""
+"Этот набор выключен, поэтому его значки скрыты от поиска и от средств "
+"выбора. Там, где они уже используются, они по-прежнему отрисовываются."
+
+#. translators: %s: a file size, such as 256 KB.
+#: assets/admin.js:1025
+msgid ""
+"Drop .svg files here, up to %s each. Every file is rebuilt from a whitelist "
+"before it is stored, and you are shown what came out."
+msgstr ""
+"Перетащите сюда файлы .svg, до %s каждый. Каждый файл перед сохранением "
+"перестраивается по белому списку, и вам показывают, что из него получилось."
+
+#: assets/admin.js:1040
+msgid "Choose files"
+msgstr "Выбрать файлы"
+
+#. translators: %s: a comma-separated list of removed elements and attributes.
+#: assets/admin.js:1068
+msgid "stored. Removed: %s."
+msgstr "сохранено. Удалено: %s."
+
+#: assets/admin.js:1071
+msgid "stored, with nothing removed."
+msgstr "сохранено, ничего не удалено."
+
+#: assets/admin.js:1093
+msgid "Rename"
+msgstr "Переименовать"
+
+#: assets/admin.js:1107
+msgid "Show more"
+msgstr "Показать ещё"
+
+#: assets/admin.js:1110
+msgid "This set has no icons of yours yet."
+msgstr "В этом наборе пока нет ваших значков."
+
+#: assets/admin.js:1123
+msgid "Browse"
+msgstr "Обзор"
+
+#: assets/admin.js:1124
+msgid "Libraries"
+msgstr "Библиотеки"
+
+#: assets/admin.js:1125
+msgid "My icons"
+msgstr "Мои значки"
+
+#. translators: %s: an absolute directory path.
+#: assets/admin.js:1138
+msgid ""
+"%s is not writable. Nothing can be downloaded or uploaded until that changes."
+msgstr ""
+"%s недоступен для записи. Пока это не изменится, ничего не удастся ни "
+"скачать, ни загрузить."
+
+#: blocks/icon/editor.js:184
+msgid "Search"
+msgstr "Поиск"
+
+#: blocks/icon/editor.js:238
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: blocks/icon/editor.js:240
+msgid "Size"
+msgstr "Размер"
+
+#: blocks/icon/editor.js:241
+msgid "In pixels. Zero lets the icon take the size of the text around it."
+msgstr "В пикселях. Ноль позволяет значку взять размер окружающего текста."
+
+#: blocks/icon/editor.js:253
+msgid "Label"
+msgstr "Подпись"
+
+#: blocks/icon/editor.js:254
+msgid ""
+"Read out by screen readers. Leave it empty for an icon that only decorates."
+msgstr ""
+"Читается программами экранного доступа. Оставьте пустым для чисто "
+"декоративного значка."
+
+#: blocks/icon/editor.js:276
+msgid "Choose an icon in the block settings."
+msgstr "Выберите значок в настройках блока."
+
+#: blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr "Значок"
+
+#: blocks/icon/block.json
+msgctxt "block description"
+msgid ""
+"One icon from the site's library, drawn inline when the page is served — so "
+"it follows the text colour and changes with the file on disk."
+msgstr ""
+"Один значок из библиотеки сайта, отрисованный инлайном при отдаче страницы, "
+"— поэтому он перенимает цвет текста и меняется вместе с файлом на диске."
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "icon"
+msgstr "значок"
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "svg"
+msgstr "svg"
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr "символ"
+
+#: blocks/icon/block.json
+msgctxt "block keyword"
+msgid "logo"
+msgstr "логотип"
+
+#~ msgid "An archive task is either export or restore."
+#~ msgstr "Действие с архивом — это либо экспорт, либо восстановление."
+
+#, php-format
+#~ msgid "%s is not writable, so the archive cannot be written."
+#~ msgstr "%s недоступен для записи, поэтому архив не удастся создать."
+
+#~ msgid "There are no icons of your own to archive yet."
+#~ msgstr "Собственных значков для архивирования пока нет."
+
+#~ msgid "The archive could not be written."
+#~ msgstr "Не удалось записать архив."
+
+#, php-format
+#~ msgid "%d icon was archived."
+#~ msgid_plural "%d icons were archived."
+#~ msgstr[0] "Заархивирован %d значок."
+#~ msgstr[1] "Заархивировано %d значка."
+#~ msgstr[2] "Заархивировано %d значков."
+
+#~ msgid "The plugin carries no archive to restore from."
+#~ msgstr "Плагин не содержит архива, из которого можно восстановить."
+
+#~ msgid "WordPress could not reach the filesystem, so nothing was restored."
+#~ msgstr ""
+#~ "WordPress не получил доступ к файловой системе, поэтому ничего не "
+#~ "восстановлено."
+
+#, php-format
+#~ msgid ""
+#~ "The icons were restored, but the search index could not be rebuilt for "
+#~ "%s. They render; the manager and the pickers will not find them."
+#~ msgstr ""
+#~ "Значки восстановлены, но поисковый индекс для %s не удалось перестроить. "
+#~ "Они отрисовываются, однако менеджер и средства выбора их не найдут."
+
+#, php-format
+#~ msgid "%d icon was restored."
+#~ msgid_plural "%d icons were restored."
+#~ msgstr[0] "Восстановлен %d значок."
+#~ msgstr[1] "Восстановлено %d значка."
+#~ msgstr[2] "Восстановлено %d значков."
+
+#, php-format
+#~ msgid "%s could not be read out of the archive."
+#~ msgstr "%s не удалось прочитать из архива."
+
+#, php-format
+#~ msgid "%1$s %2$s installed: %3$d file."
+#~ msgid_plural "%1$s %2$s installed: %3$d files."
+#~ msgstr[0] "Установлено %1$s %2$s: %3$d файл."
+#~ msgstr[1] "Установлено %1$s %2$s: %3$d файла."
+#~ msgstr[2] "Установлено %1$s %2$s: %3$d файлов."
+
+#, php-format
+#~ msgid "%1$s removed: %2$d file deleted."
+#~ msgid_plural "%1$s removed: %2$d files deleted."
+#~ msgstr[0] "Удалён набор %1$s: %2$d файл."
+#~ msgstr[1] "Удалён набор %1$s: %2$d файла."
+#~ msgstr[2] "Удалён набор %1$s: %2$d файлов."
+
+#~ msgid ""
+#~ "Restore replaces every icon of the same name with the copy in the "
+#~ "archive. Continue?"
+#~ msgstr ""
+#~ "Восстановление заменит каждый значок с таким же именем копией из архива. "
+#~ "Продолжить?"
+
+#~ msgid "Export to archive"
+#~ msgstr "Экспортировать в архив"
+
+#~ msgid "Restore from archive"
+#~ msgstr "Восстановить из архива"
+
+#~ msgid ""
+#~ "Your own icons live in the uploads directory. Export packs them into a "
+#~ "zip inside the plugin folder; Restore puts them back from that zip."
+#~ msgstr ""
+#~ "Ваши собственные иконки лежат в каталоге uploads. «Экспортировать» пакует "
+#~ "их в zip в папке плагина, «Восстановить» — возвращает их оттуда."
+
+#~ msgid "Sets"
+#~ msgstr "Наборы"

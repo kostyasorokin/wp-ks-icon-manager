@@ -1,0 +1,79 @@
+/**
+ * The Icons screen: wp-admin's own colours, WP Components' own spacing.
+ */
+.ks-icon-manager__app { margin-top: 16px; }
+.ks-icon-manager__fallback { padding: 12px; background: #fff; border-left: 4px solid #72aee6; }
+
+/* wp-components leaves a notice 2px of bottom margin, enough to touch the heading below. */
+.ks-icon-manager-panel > .components-notice { margin: 0 0 24px; }
+.ks-icon-manager-panel { padding: 16px 0; }
+.ks-icon-manager-panel__lead,
+.ks-icon-manager-panel__empty { max-width: 70ch; color: #50575e; }
+.ks-icon-manager-panel__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.ks-icon-manager-panel__tools > * { flex: 0 1 260px; }
+.ks-icon-manager-panel__count { display: flex; align-items: center; gap: 12px; color: #50575e; }
+
+/* The grid ---------------------------------------------------------------- */
+.ks-icon-manager-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ks-icon-manager-grid__item { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 10px 6px 6px; background: #fff; text-align: center; }
+.ks-icon-manager-grid__button { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 4px; background: none; border: 0; cursor: pointer; /* Inherited by the drawings: an icon set to currentColor has nothing else to take. */ color: #1d2327; }
+.ks-icon-manager-grid__button:focus-visible { outline: 2px solid #3858e9; outline-offset: 1px; }
+
+/* The front stylesheet is not loaded in wp-admin, and a rule outranks the width
+   attribute a set added through ksIconManagerSets may carry. */
+.ks-icon-manager-grid__svg svg { display: block; width: 32px; height: 32px; }
+.ks-icon-manager-grid__svg.is-missing { display: block; width: 32px; height: 32px; line-height: 32px; color: #a7aaad; }
+.ks-icon-manager-grid__name { display: block; width: 100%; overflow: hidden; font-size: 11px; line-height: 1.4; color: #50575e; text-overflow: ellipsis; white-space: nowrap; }
+.ks-icon-manager-grid__actions { display: flex; gap: 8px; margin-top: 6px; font-size: 10px; }
+
+/* wp-components draws .is-link at 13px in the admin accent colour: louder than the
+   drawing it belongs to. Hover and focus stay darker so the control still answers. */
+.ks-icon-manager-grid__actions .components-button.is-link { height: auto; font-size: 10px; letter-spacing: .04em; line-height: 1.4; color: #787c82; text-transform: uppercase; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.ks-icon-manager-grid__actions .components-button.is-link:hover,
+.ks-icon-manager-grid__actions .components-button.is-link:focus { color: #1d2327; text-decoration: none; }
+
+/* Scrolling into the next page -------------------------------------------- */
+
+/* What the IntersectionObserver watches: an element with no height is not reliably
+   reported as intersecting, and a margin would move the grid it measures. */
+.ks-icon-manager-panel__sentinel { width: 100%; height: 1px; margin: 0; }
+.ks-icon-manager-panel__loading { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #50575e; }
+
+/* Libraries and sets ------------------------------------------------------ */
+.ks-icon-manager-libraries,
+.ks-icon-manager-sets,
+.ks-icon-manager-own,
+.ks-icon-manager-report { margin: 16px 0 0; padding: 0; list-style: none; }
+.ks-icon-manager-group + .ks-icon-manager-group { margin-top: 32px; padding-top: 24px; border-top: 1px solid #dcdcde; }
+.ks-icon-manager-group__title { margin: 0; font-size: 15px; font-weight: 600; color: #1d2327; }
+.ks-icon-manager-group__note { max-width: 70ch; margin: 4px 0 0; color: #50575e; }
+.ks-icon-manager-library,
+.ks-icon-manager-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 8px; padding: 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 2px; }
+
+/* The set's title is the switch's own label, so the weight goes on a WP Components class. */
+.ks-icon-manager-library .components-checkbox-control__label,
+.ks-icon-manager-set .components-checkbox-control__label { font-size: 14px; font-weight: 600; }
+
+/* __nextHasNoMarginBottom leaves the switch flush against the facts below it. */
+.ks-icon-manager-library__facts .components-base-control { margin-bottom: 8px; }
+.ks-icon-manager-library__state,
+.ks-icon-manager-library__licence,
+.ks-icon-manager-set__count { margin: 0; font-size: 12px; color: #50575e; }
+
+/* Wider than the usual 8px: Delete sits beside Install. */
+.ks-icon-manager-library__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+/* Uploading --------------------------------------------------------------- */
+.ks-icon-manager-drop { margin: 16px 0; padding: 24px; background: #fff; border: 2px dashed #c3c4c7; border-radius: 2px; text-align: center; }
+.ks-icon-manager-drop.is-dragging { background: #f0f6fc; border-color: #3858e9; }
+.ks-icon-manager-drop p { max-width: 70ch; margin: 0 auto 12px; color: #50575e; }
+
+/* Opened by the button beside it; a bare file input has no keyboard label. */
+.ks-icon-manager-drop__input { display: none; }
+
+/* A live region is in the tree from the first paint and mostly empty; its margin is not. */
+.ks-icon-manager-report:empty { margin: 0; }
+.ks-icon-manager-report li { margin: 0 0 4px; padding: 8px 12px; background: #fff; border-left: 4px solid #00a32a; }
+.ks-icon-manager-report li.is-refused { border-left-color: #d63638; }
+.ks-icon-manager-own__item { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 12px; background: #fff; border-bottom: 1px solid #f0f0f1; color: #1d2327; }
+.ks-icon-manager-own__item code { flex: 1 1 auto; background: none; }
